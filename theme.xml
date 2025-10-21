@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html>
+<html b:version='2' class='v2' expr:lang='data:blog.locale'>
+<head>
+    <meta charset='UTF-8'/>
+    <meta name='viewport' content='width=device-width, initial-scale=1.0'/>
+    <title><data:blog.pageTitle/></title>
+    <b:skin><![CDATA[
+        /* Basic Styles */
+        body {
+            font-family: 'Noto Sans Tamil', sans-serif;
+            margin: 0;
+            line-height: 1.6;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            overflow: auto;
+            padding: 0 20px;
+        }
+        a {
+            color: #337ab7;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+        /* Header */
+        header {
+            background: #333;
+            color: #fff;
+            padding: 1rem 0;
+            text-align: center;
+        }
+        header h1 {
+            margin: 0;
+        }
+        /* Navigation */
+        nav {
+            background: #444;
+            color: #fff;
+            padding: 0.5rem 0;
+            position: relative;
+        }
+        nav ul {
+            display: flex;
+            justify-content: center;
+        }
+        nav ul li {
+            padding: 0 1rem;
+        }
+        nav a {
+            color: #fff;
+        }
+        /* Main Content */
+        .main-content {
+            display: flex;
+            margin-top: 20px;
+            gap: 20px;
+        }
+        main {
+            flex: 3;
+            background: #fff;
+            padding: 20px;
+            border-radius: 5px;
+        }
+        .post {
+            margin-bottom: 20px;
+            border-bottom: 1px #eee solid;
+            padding-bottom: 20px;
+        }
+        .post:last-child {
+            border-bottom: none;
+        }
+        .post-meta {
+            color: #888;
+            font-size: 0.9em;
+        }
+        /* Sidebar */
+        .sidebar {
+            flex: 1;
+        }
+        .widget {
+            background: #fff;
+            padding: 20px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+        .widget h3 {
+            margin-top: 0;
+        }
+        /* Footer */
+        footer {
+            background: #333;
+            color: #fff;
+            text-align: center;
+            padding: 1rem 0;
+            margin-top: 20px;
+        }
+        /* Responsive Design */
+        .menu-toggle {
+            display: none;
+            font-size: 2rem;
+            color: #fff;
+            position: absolute;
+            right: 20px;
+            top: 10px;
+        }
+        @media (max-width: 768px) {
+            .main-content {
+                flex-direction: column;
+            }
+            .menu-toggle {
+                display: block;
+            }
+            .nav-menu {
+                display: none;
+                flex-direction: column;
+                align-items: center;
+                width: 100%;
+            }
+            .nav-menu.active {
+                display: flex;
+            }
+            nav ul li {
+                padding: 0.5rem 0;
+            }
+        }
+    ]]></b:skin>
+</head>
+<body>
+    <header>
+        <div class='container'>
+            <b:section class='header' id='header' maxwidgets='1' showaddelement='yes'>
+                <b:widget id='Header1' locked='true' title='My Tamil Blog (Header)' type='Header'/>
+            </b:section>
+        </div>
+    </header>
+    <nav>
+        <div class='container'>
+            <a href='#' class='menu-toggle'>☰</a>
+            <b:section class='nav-menu' id='nav-menu' maxwidgets='1' showaddelement='yes'>
+                 <b:widget id='LinkList1' locked='false' title='Navigation' type='LinkList'/>
+            </b:section>
+        </div>
+    </nav>
+    <div class='container main-content'>
+        <main>
+            <b:section class='main' id='main' showaddelement='yes'>
+                <b:widget id='Blog1' locked='true' title='Blog Posts' type='Blog'/>
+            </b:section>
+        </main>
+        <aside class='sidebar'>
+            <b:section class='sidebar' id='sidebar' showaddelement='yes'>
+                <b:widget id='Profile1' locked='false' title='About Me' type='Profile'/>
+                <b:widget id='LinkList2' locked='false' title='Social Media' type='LinkList'/>
+            </b:section>
+        </aside>
+    </div>
+    <footer>
+        <div class='container'>
+            <p>&copy; 2025 <data:blog.title/>. All rights reserved.</p>
+        </div>
+    </footer>
+    <script type='text/javascript'>
+        //<![CDATA[
+        document.addEventListener('DOMContentLoaded', function () {
+            const menuToggle = document.querySelector('.menu-toggle');
+            const navMenu = document.querySelector('.nav-menu');
+
+            if (menuToggle && navMenu) {
+                menuToggle.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    navMenu.classList.toggle('active');
+                });
+            }
+        });
+        //]]>
+    </script>
+</body>
+</html>
