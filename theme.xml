@@ -145,15 +145,15 @@
     <nav>
         <div class='container'>
             <a href='#' class='menu-toggle'>☰</a>
-            <b:section class='nav-menu' id='nav-menu' maxwidgets='1' showaddelement='yes'>
-                 <b:widget id='LinkList1' locked='false' title='Navigation' type='LinkList'/>
+            <b:section class='nav-menu' id='nav-menu' showaddelement='no'>
+                 <b:widget id='Label1' locked='false' title='Labels' type='Label'/>
             </b:section>
         </div>
     </nav>
     <div class='container main-content'>
         <main>
             <b:section class='main' id='main' showaddelement='yes'>
-                <b:widget id='Blog1' locked='true' title='Blog Posts' type='Blog'/>
+                <b:widget id='Blog1' locked='true' title='Blog Posts' type='Blog' maxPosts='10' showReadMore='true' showPagination='true'/>
             </b:section>
         </main>
         <aside class='sidebar'>
